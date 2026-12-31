@@ -1,6 +1,8 @@
 package com.alibm.coursemanagement.service;
 
+import com.alibm.coursemanagement.dto.auth.LoginRequestDto;
 import com.alibm.coursemanagement.dto.auth.RegisterUserRequestDto;
+import com.alibm.coursemanagement.exception.InvalidCredentialException;
 import com.alibm.coursemanagement.model.User;
 import com.alibm.coursemanagement.model.UserRole;
 import com.alibm.coursemanagement.repository.UserRepository;
@@ -8,6 +10,8 @@ import com.alibm.coursemanagement.exception.EmailAlreadyRegisteredException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -35,5 +39,17 @@ public class UserService {
                 .build();
 
         return userRepository.save(user);
+    }
+
+    public User authenticateUser(LoginRequestDto request) {
+        Optional<User> foundUser = userRepository.findByEmail(request.email());
+
+        User user = foundUser.orElseThrow(InvalidCredentialException::new);
+
+        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            throw new InvalidCredentialException();
+        }
+
+        return user;
     }
 }

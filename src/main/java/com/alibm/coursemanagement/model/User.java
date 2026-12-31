@@ -31,7 +31,6 @@ public class User {
     private String email;
 
     @Column(name = "password_hash", nullable = false, length = 255)
-    @Getter(AccessLevel.NONE)
     private String passwordHash;
 
     @Column(name = "first_name", nullable = false, length = 100)

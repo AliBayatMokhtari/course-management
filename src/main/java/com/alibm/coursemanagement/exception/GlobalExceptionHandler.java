@@ -15,4 +15,12 @@ public class GlobalExceptionHandler {
                 exception.getMessage()
         );
     }
+
+    @ExceptionHandler(InvalidCredentialException.class)
+    public ProblemDetail handleInvalidCredentialException(InvalidCredentialException exception) {
+        return ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED,
+                exception.getMessage()
+        );
+    }
 }
